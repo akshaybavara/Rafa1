@@ -21,6 +21,7 @@ import { trigger, transition, style, animate } from '@angular/animations';
   ]
 })
 export class ToastComponent {
+  @Input() title = 'VIP Notification Reserved';
   @Input() message: string | null = null;
   @Output() closeToast = new EventEmitter<void>();
 

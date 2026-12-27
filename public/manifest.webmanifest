@@ -1,0 +1,33 @@
+{
+  "name": "RAFA by Farheen Ravindra",
+  "short_name": "RAFA",
+  "description": "Inspired by Nature. Powered by Future. Premium Hair Colour & Care by AAHAN VANMORE WELLNESS PVT. LTD.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#07130E",
+  "theme_color": "#0B1712",
+  "lang": "en-IN",
+  "categories": ["beauty", "lifestyle", "shopping"],
+  "icons": [
+    {
+      "src": "icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

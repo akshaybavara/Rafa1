@@ -1,7 +1,21 @@
-import { Component, EventEmitter, HostListener, Output } from '@angular/core';
+import { Component, EventEmitter, HostListener, Output, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { LucideAngularModule, Menu, X, Sparkles, Bell } from 'lucide-angular';
-import { trigger, state, style, transition, animate } from '@angular/animations';
+import {
+  LucideAngularModule,
+  Menu,
+  X,
+  Sparkles,
+  Bell,
+  Info,
+  PackageCheck,
+  Leaf,
+  Award,
+  HelpCircle,
+  Mail,
+  CheckCircle2,
+} from 'lucide-angular';
+import { trigger, style, transition, animate } from '@angular/animations';
+import { PwaService } from '../../services/pwa.service';
 
 @Component({
   selector: 'app-header',
@@ -22,26 +36,100 @@ import { trigger, state, style, transition, animate } from '@angular/animations'
 })
 export class HeaderComponent {
   @Output() openNotifyModal = new EventEmitter<void>();
+  @Output() pwaNotice = new EventEmitter<string>();
+
+  readonly pwaService = inject(PwaService);
 
   readonly MenuIcon = Menu;
   readonly XIcon = X;
   readonly SparklesIcon = Sparkles;
   readonly BellIcon = Bell;
+  readonly CheckCircle2Icon = CheckCircle2;
 
   isScrolled = false;
   mobileMenuOpen = false;
   activeSection = 'home';
 
   navLinks = [
-    { label: 'Home', href: '#home', id: 'home' },
-    { label: 'About RAFA', href: '#about', id: 'about' },
-    { label: 'Product', href: '#product', id: 'product' },
-    { label: 'Ingredients', href: '#ingredients', id: 'ingredients' },
-    { label: 'How It Works', href: '#how-it-works', id: 'how-it-works' },
-    { label: 'Why RAFA', href: '#why-rafa', id: 'why-rafa' },
-    { label: 'FAQs', href: '#faqs', id: 'faqs' },
-    { label: 'Contact', href: '#contact', id: 'contact' },
+    {
+      label: 'Home',
+      href: '#home',
+      id: 'home',
+      icon: null,
+      isHome: true,
+      iconColor: 'text-emerald-400',
+      badgeClass: 'bg-emerald-500/15 border-emerald-500/30',
+    },
+    {
+      label: 'About RAFA',
+      href: '#about',
+      id: 'about',
+      icon: Info,
+      isHome: false,
+      iconColor: 'text-sky-400',
+      badgeClass: 'bg-sky-500/15 border-sky-500/30',
+    },
+    {
+      label: 'Product',
+      href: '#product',
+      id: 'product',
+      icon: PackageCheck,
+      isHome: false,
+      iconColor: 'text-amber-400',
+      badgeClass: 'bg-amber-500/15 border-amber-500/30',
+    },
+    {
+      label: 'Ingredients',
+      href: '#ingredients',
+      id: 'ingredients',
+      icon: Leaf,
+      isHome: false,
+      iconColor: 'text-lime-400',
+      badgeClass: 'bg-lime-500/15 border-lime-500/30',
+    },
+    {
+      label: 'How It Works',
+      href: '#how-it-works',
+      id: 'how-it-works',
+      icon: Sparkles,
+      isHome: false,
+      iconColor: 'text-violet-400',
+      badgeClass: 'bg-violet-500/15 border-violet-500/30',
+    },
+    {
+      label: 'Why RAFA',
+      href: '#why-rafa',
+      id: 'why-rafa',
+      icon: Award,
+      isHome: false,
+      iconColor: 'text-rose-400',
+      badgeClass: 'bg-rose-500/15 border-rose-500/30',
+    },
+    {
+      label: 'FAQs',
+      href: '#faqs',
+      id: 'faqs',
+      icon: HelpCircle,
+      isHome: false,
+      iconColor: 'text-cyan-400',
+      badgeClass: 'bg-cyan-500/15 border-cyan-500/30',
+    },
+    {
+      label: 'Contact',
+      href: '#contact',
+      id: 'contact',
+      icon: Mail,
+      isHome: false,
+      iconColor: 'text-orange-400',
+      badgeClass: 'bg-orange-500/15 border-orange-500/30',
+    },
   ];
+
+  async handleInstallApp() {
+    this.mobileMenuOpen = false;
+    const message = await this.pwaService.promptInstall();
+    this.pwaNotice.emit(message);
+  }
 
   @HostListener('window:scroll', [])
   onWindowScroll() {

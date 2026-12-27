@@ -1,6 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import * as AOS from 'aos';
 import { CommonModule } from '@angular/common';
+import { PwaService } from './services/pwa.service';
 import { HeaderComponent } from './components/header/header.component';
 import { HeroComponent } from './components/hero/hero.component';
 import { LaunchingSoonComponent } from './components/launching-soon/launching-soon.component';
@@ -20,6 +21,7 @@ import { FooterComponent } from './components/footer/footer.component';
 import { NotifyModalComponent } from './components/notify-modal/notify-modal.component';
 import { PatchTestModalComponent } from './components/patch-test-modal/patch-test-modal.component';
 import { ToastComponent } from './components/toast/toast.component';
+import { ContactWidgetComponent } from './components/contact-widget/contact-widget.component';
 
 @Component({
   selector: 'app-root',
@@ -44,12 +46,16 @@ import { ToastComponent } from './components/toast/toast.component';
     FooterComponent,
     NotifyModalComponent,
     PatchTestModalComponent,
-    ToastComponent
+    ToastComponent,
+    ContactWidgetComponent
   ],
   templateUrl: './app.component.html'
 })
 export class AppComponent implements OnInit {
+  private readonly pwaService = inject(PwaService);
+
   ngOnInit() {
+    this.pwaService.init();
     AOS.init({
       duration: 800,
       easing: 'ease-in-out',
@@ -59,6 +65,7 @@ export class AppComponent implements OnInit {
   }
   isNotifyModalOpen = false;
   isPatchTestModalOpen = false;
+  toastTitle = 'VIP Notification Reserved';
   toastMessage: string | null = null;
   toastTimeout: any;
 
@@ -71,7 +78,12 @@ export class AppComponent implements OnInit {
   }
 
   handleNotifySuccess(name: string) {
-    this.toastMessage = `Welcome, ${name}! Your early launch pass is secured.`;
+    this.showToast(`Welcome, ${name}! Your early launch pass is secured.`, 'VIP Notification Reserved');
+  }
+
+  showToast(message: string, title = 'RAFA App') {
+    this.toastTitle = title;
+    this.toastMessage = message;
     if (this.toastTimeout) {
       clearTimeout(this.toastTimeout);
     }

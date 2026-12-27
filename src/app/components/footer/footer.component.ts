@@ -1,7 +1,8 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, Output, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { LucideAngularModule, Sparkles, MapPin, Mail, Phone, ShieldCheck, Heart, ArrowUp, Instagram, Linkedin, Facebook, Youtube } from 'lucide-angular';
+import { LucideAngularModule, MapPin, ShieldCheck, ArrowUp, CheckCircle2 } from 'lucide-angular';
 import { BRAND_INFO } from '../../data/brand-data';
+import { PwaService } from '../../services/pwa.service';
 
 @Component({
   selector: 'app-footer',
@@ -12,14 +13,14 @@ import { BRAND_INFO } from '../../data/brand-data';
 export class FooterComponent {
   @Output() openNotifyModal = new EventEmitter<void>();
   @Output() openPatchTestModal = new EventEmitter<void>();
+  @Output() pwaNotice = new EventEmitter<string>();
+
+  readonly pwaService = inject(PwaService);
 
   readonly MapPinIcon = MapPin;
   readonly ShieldCheckIcon = ShieldCheck;
   readonly ArrowUpIcon = ArrowUp;
-  readonly InstagramIcon = Instagram;
-  readonly LinkedinIcon = Linkedin;
-  readonly FacebookIcon = Facebook;
-  readonly YoutubeIcon = Youtube;
+  readonly CheckCircle2Icon = CheckCircle2;
 
   brandInfo = BRAND_INFO;
 
@@ -32,6 +33,11 @@ export class FooterComponent {
     { label: 'FAQs', href: '#faqs' },
     { label: 'Contact', href: '#contact' },
   ];
+
+  async handleInstallApp() {
+    const message = await this.pwaService.promptInstall();
+    this.pwaNotice.emit(message);
+  }
 
   scrollToTop() {
     window.scrollTo({ top: 0, behavior: 'smooth' });

@@ -26,20 +26,25 @@
       </a>
 
       <!-- Desktop Navigation -->
-      <nav id="desktop-nav" class="hidden lg:flex items-center gap-1 xl:gap-2" data-aos="fade-down" data-aos-delay="100">
+      <nav id="desktop-nav" class="hidden lg:flex items-center gap-0.5 xl:gap-1" data-aos="fade-down" data-aos-delay="100">
         <a *ngFor="let link of navLinks" [id]="'nav-link-' + link.id" [href]="link.href"
           (click)="handleNavClick($event, link.href)" [ngClass]="{
             'text-white bg-emerald-950/70 border border-emerald-500/20 shadow-sm': activeSection === link.id,
-            'text-[#C5D2CB] hover:text-white hover:bg-white/5': activeSection !== link.id
-          }" class="px-3 py-1.5 rounded-full text-xs xl:text-sm font-medium transition-all duration-200">
-          {{ link.label }}
+            'text-[#C5D2CB] border border-transparent hover:text-white hover:bg-white/5': activeSection !== link.id
+          }" class="inline-flex items-center gap-1 xl:gap-1.5 px-2 xl:px-2.5 py-1.5 rounded-full text-[11px] xl:text-xs font-medium whitespace-nowrap transition-all duration-200">
+          <svg *ngIf="link.isHome" class="w-3.5 h-3.5 shrink-0" [ngClass]="link.iconColor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+            <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          </svg>
+          <lucide-angular *ngIf="!link.isHome && link.icon" [img]="link.icon" class="w-3.5 h-3.5 shrink-0" [ngClass]="link.iconColor"></lucide-angular>
+          <span>{{ link.label }}</span>
         </a>
       </nav>
 
       <!-- Right Action: Launching Soon / Notify Me -->
       <div class="hidden sm:flex items-center gap-3" data-aos="fade-down" data-aos-delay="200">
         <div
-          class="hidden md:flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/50 border border-emerald-800/40 text-[11px] text-emerald-300">
+          class="hidden xl:flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/50 border border-emerald-800/40 text-[11px] text-emerald-300 whitespace-nowrap">
           <span class="relative flex h-2 w-2">
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
             <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
@@ -48,7 +53,7 @@
         </div>
 
         <button id="header-notify-btn" (click)="openNotifyModal.emit()"
-          class="group relative inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-xs font-semibold tracking-wide text-[#0B1712] bg-gradient-to-r from-[#E6D5B8] via-[#C8A97E] to-[#DFCAAA] hover:from-[#F0E2CA] hover:to-[#D5B588] shadow-md shadow-emerald-950/30 hover:shadow-gold-shimmer hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 cursor-pointer">
+          class="group relative inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-xs font-semibold tracking-wide text-[#0B1712] bg-gradient-to-r from-[#E6D5B8] via-[#C8A97E] to-[#DFCAAA] hover:from-[#F0E2CA] hover:to-[#D5B588] shadow-md shadow-emerald-950/30 hover:shadow-gold-shimmer hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 whitespace-nowrap cursor-pointer">
           <lucide-angular [img]="BellIcon" class="w-3.5 h-3.5 text-[#0B1712]"></lucide-angular>
           <span>Notify Me</span>
         </button>
@@ -83,19 +88,50 @@
     </div>
     <div class="grid grid-cols-2 gap-2">
       <a *ngFor="let link of navLinks" [href]="link.href" (click)="handleNavClick($event, link.href)" [ngClass]="{
-          'bg-emerald-900/40 text-emerald-200 border border-emerald-700/30': activeSection === link.id,
-          'text-[#D5DDD8] hover:bg-white/5': activeSection !== link.id
-        }" class="px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors">
-        {{ link.label }}
+          'bg-emerald-900/40 text-white border border-emerald-700/40': activeSection === link.id,
+          'text-[#D5DDD8] border border-white/5 bg-white/[0.02] hover:bg-white/5': activeSection !== link.id
+        }" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">
+        <span class="w-7 h-7 rounded-lg border flex items-center justify-center shrink-0" [ngClass]="link.badgeClass">
+          <svg *ngIf="link.isHome" class="w-3.5 h-3.5" [ngClass]="link.iconColor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+            <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          </svg>
+          <lucide-angular *ngIf="!link.isHome && link.icon" [img]="link.icon" class="w-3.5 h-3.5" [ngClass]="link.iconColor"></lucide-angular>
+        </span>
+        <span class="truncate">{{ link.label }}</span>
       </a>
     </div>
 
-    <div class="mt-5 pt-4 border-t border-white/10 flex flex-col gap-2">
+    <div class="mt-5 pt-4 border-t border-white/10 flex flex-col gap-2.5">
       <button (click)="mobileMenuOpen = false; openNotifyModal.emit()"
         class="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-gradient-to-r from-[#E6D5B8] via-[#C8A97E] to-[#DFCAAA] text-[#0B1712] font-semibold text-sm shadow-md cursor-pointer">
         <lucide-angular [img]="SparklesIcon" class="w-4 h-4"></lucide-angular>
         <span>Get VIP Launch Access</span>
       </button>
+
+      <!-- Mobile Menu PWA Install Button -->
+      <button id="mobile-pwa-install-btn" type="button" (click)="handleInstallApp()"
+        class="w-full flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl border border-white/15 hover:border-orange-400/50 shadow-md cursor-pointer transition-all"
+        style="background: linear-gradient(110deg, rgba(22, 34, 42, 0.94) 0%, rgba(28, 30, 38, 0.94) 55%, rgba(56, 36, 26, 0.9) 100%);">
+        <span class="flex items-center gap-3">
+          <img src="icons/icon-192x192.png" alt="RAFA App Icon" class="w-8 h-8 rounded-full object-cover ring-2 ring-white/20 shrink-0" />
+          <span class="text-left leading-tight">
+            <span class="block text-[9px] font-semibold tracking-[0.14em] uppercase text-[#B7C4CE]">
+              {{ pwaService.isInstalled() ? 'App Ready' : 'Quick Access' }}
+            </span>
+            <span class="block text-sm font-bold text-white">
+              {{ pwaService.isInstalled() ? 'App Installed' : 'Install App' }}
+            </span>
+          </span>
+        </span>
+        <svg *ngIf="!pwaService.isInstalled()" class="w-5 h-5 text-[#F97316] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12" />
+          <path d="m7 10 5 5 5-5" />
+          <path d="M5 20h14" />
+        </svg>
+        <lucide-angular *ngIf="pwaService.isInstalled()" [img]="CheckCircle2Icon" class="w-5 h-5 text-emerald-400 shrink-0"></lucide-angular>
+      </button>
+
       <p class="text-center text-[11px] text-[#8EA096] pt-1">
         AAHAN VANMORE WELLNESS PVT. LTD.
       </p>
